@@ -57,9 +57,9 @@ All lessons in one file: [a2a-tutorial-handbook.pdf](docs/pdf/a2a-tutorial-handb
 
 ```
 app/
-  agents/         the request agent and the resolver agent
-  a2a_protocol/   A2A server, client and Task lifecycle
-  mcp_tools/      MCP servers, MCP client and the document code
+  agents/         one folder per agent, each with its own clients and Task lifecycle
+  a2a_protocol/   the A2A server
+  mcp_tools/      MCP servers and the document code
   shared/         settings, model calls, progress events
   ui/             web page, terminal app, agent launcher
 data/             the shared document

@@ -19,7 +19,8 @@
    `TASK_STATE_INPUT_REQUIRED` and a question.
 3. **Stream progress.** Set `streaming=True` and show the resolver's states live.
 4. **A third agent.** Add a reviewer that checks each resolution before it is saved.
-5. **Let the model choose.** Give the resolver its MCP tool list and let the model pick.
+5. **Check the model's work.** Make the resolver escalate whenever the search finds nothing,
+   whatever the model says.
 6. **Another language.** Call the resolver from JavaScript using only HTTP.
 
 ## Glossary

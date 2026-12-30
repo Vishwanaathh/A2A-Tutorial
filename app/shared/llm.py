@@ -1,25 +1,17 @@
-"""One function to ask the local model a question through Ollama."""
-
-import re
+"""Send a conversation and a list of tools to the local model through Ollama."""
 
 import httpx
 
 from app.shared.config import MODEL, OLLAMA_URL
 
 
-async def ask(system: str, prompt: str) -> str:
+async def chat(messages: list[dict], tools: list[dict]) -> dict:
+    """Return the model's reply message, which may contain tool_calls."""
     async with httpx.AsyncClient(timeout=300) as http:
         response = await http.post(
             f"{OLLAMA_URL}/api/chat",
-            json={
-                "model": MODEL,
-                "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
-                "stream": False,
-                "options": {"temperature": 0.2, "num_predict": 150},
-            },
+            json={"model": MODEL, "messages": messages, "tools": tools, "stream": False,
+                  "options": {"temperature": 0.1}},
         )
         response.raise_for_status()
-    reply = response.json()["message"]["content"]
-    # Small models like to add Markdown headings and list markers; we want plain text.
-    reply = re.sub(r"^\s*(#+|[-*]|\d+\.)\s+|\*\*|#+|\b(ACTION-\d+|Resolution):", "", reply, flags=re.M)
-    return " ".join(reply.split())
+    return response.json()["message"]

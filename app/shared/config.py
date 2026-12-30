@@ -17,13 +17,13 @@ WEB_PORT = int(os.getenv("WEB_PORT", "8000"))
 
 REQUESTER = {
     "name": "Request agent",
-    "module": "app.agents.request_agent",
+    "module": "app.agents.request_agent.agent",
     "port": int(os.getenv("REQUEST_AGENT_PORT", "9001")),
     "description": "Turns your problem into a help desk ticket and gets it resolved.",
 }
 RESOLVER = {
     "name": "Resolver agent",
-    "module": "app.agents.resolver_agent",
+    "module": "app.agents.resolver_agent.agent",
     "port": int(os.getenv("RESOLVER_AGENT_PORT", "9002")),
     "description": "Gives a simple resolution to a ticket using the knowledge base.",
 }

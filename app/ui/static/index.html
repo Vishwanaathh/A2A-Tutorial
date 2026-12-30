@@ -7,9 +7,23 @@
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
+  <!-- Icons used on the page -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M12 12v6M9 15h6"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM14 7v10"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
+
   <header>
-    <h1>A2A Tutorial <span>a request agent and a resolver agent</span></h1>
-    <p id="model"></p>
+    <div>
+      <h1>A2A help desk</h1>
+      <p>Two agents on your computer, talking over A2A and using MCP tools.</p>
+    </div>
+    <p id="model" class="pill"></p>
   </header>
 
   <p id="problem" role="alert" hidden></p>
@@ -18,26 +32,84 @@
     <input id="request" type="text" maxlength="500" aria-label="Your problem" required
            value="my wifi keeps disconnecting during meetings">
     <button id="start">Send request</button>
-    <button id="reset" type="button">Reset document</button>
   </form>
+  <div id="ideas">
+    <button type="button">I forgot my password</button>
+    <button type="button">printer will not print</button>
+    <button type="button">no sound in my video call</button>
+  </div>
 
-  <main>
-    <aside class="agent a" id="agent0"></aside>
-    <section id="timeline" aria-live="polite">
-      <p class="empty">Describe a problem and press Send request.</p>
-    </section>
-    <aside class="agent b" id="agent1"></aside>
+  <main id="stage">
+    <article class="agent a" id="agent0">
+      <svg class="bot" viewBox="0 0 120 112" role="img" aria-label="Request agent robot">
+        <line class="antenna" x1="60" y1="22" x2="60" y2="8"/><circle class="lamp" cx="60" cy="8" r="5"/>
+        <rect class="ear" x="12" y="46" width="10" height="22" rx="4"/><rect class="ear" x="98" y="46" width="10" height="22" rx="4"/>
+        <rect class="head" x="22" y="22" width="76" height="66" rx="20"/>
+        <rect class="face" x="31" y="34" width="58" height="42" rx="13"/>
+        <g class="eyes"><circle cx="48" cy="51" r="6"/><circle cx="72" cy="51" r="6"/></g>
+        <path class="mouth" d="M49 65q11 8 22 0"/>
+        <path class="body" d="M34 110c2-14 12-18 26-18s24 4 26 18z"/>
+      </svg>
+      <h2></h2>
+      <p class="bubble">Waiting for your problem</p>
+      <p class="label">MCP toolbox</p>
+      <ul class="tools">
+        <li data-tool="create_ticket"><svg><use href="#i-plus"/></svg>create_ticket</li>
+        <li data-tool="read_document"><svg><use href="#i-doc"/></svg>read_document</li>
+      </ul>
+      <details><summary>Agent Card</summary><pre></pre></details>
+    </article>
+
+    <div id="link">
+      <span class="label">A2A</span>
+      <svg viewBox="0 0 200 60" aria-hidden="true">
+        <path class="wire" d="M8 18H192"/><path class="wire" d="M192 42H8"/>
+        <path class="arrow" d="m184 12 8 6-8 6"/><path class="arrow" d="m16 36-8 6 8 6"/>
+      </svg>
+      <div id="packet"><svg><use href="#i-mail"/></svg><span></span></div>
+      <p id="linktext">idle</p>
+    </div>
+
+    <article class="agent b" id="agent1">
+      <svg class="bot" viewBox="0 0 120 112" role="img" aria-label="Resolver agent robot">
+        <line class="antenna" x1="44" y1="24" x2="36" y2="10"/><circle class="lamp" cx="36" cy="10" r="5"/>
+        <line class="antenna" x1="76" y1="24" x2="84" y2="10"/><circle class="lamp" cx="84" cy="10" r="5"/>
+        <circle class="ear" cx="18" cy="56" r="9"/><circle class="ear" cx="102" cy="56" r="9"/>
+        <circle class="head" cx="60" cy="56" r="38"/>
+        <rect class="face" x="30" y="40" width="60" height="32" rx="16"/>
+        <g class="eyes"><rect x="42" y="50" width="12" height="9" rx="4"/><rect x="66" y="50" width="12" height="9" rx="4"/></g>
+        <path class="mouth" d="M50 82h20"/>
+        <path class="body" d="M32 110c3-12 13-15 28-15s25 3 28 15z"/>
+      </svg>
+      <h2></h2>
+      <p class="bubble">Waiting for a ticket</p>
+      <p class="label">MCP toolbox</p>
+      <ul class="tools">
+        <li data-tool="read_ticket"><svg><use href="#i-ticket"/></svg>read_ticket</li>
+        <li data-tool="search_knowledge_base"><svg><use href="#i-search"/></svg>search_knowledge_base</li>
+        <li data-tool="add_resolution"><svg><use href="#i-pen"/></svg>add_resolution</li>
+      </ul>
+      <details><summary>Agent Card</summary><pre></pre></details>
+    </article>
   </main>
 
-  <section class="panel">
-    <h2>The shared document</h2>
-    <p class="muted">Both agents read and edit this file, each through its own MCP server.</p>
-    <pre id="document"></pre>
-  </section>
+  <div id="answer" hidden><svg><use href="#i-check"/></svg><p></p></div>
+
+  <div id="columns">
+    <section class="panel">
+      <h2>Activity</h2>
+      <ol id="timeline"></ol>
+    </section>
+    <section class="panel">
+      <div class="heading"><h2>Shared document</h2><button id="reset" type="button">Reset</button></div>
+      <div id="tickets"></div>
+      <details><summary>Whole document</summary><pre id="document"></pre></details>
+    </section>
+  </div>
 
   <section class="panel">
     <h2>On the wire</h2>
-    <p class="muted">The A2A messages as real JSON-RPC. Click one to open it.</p>
+    <p class="muted">The A2A messages as real JSON-RPC.</p>
     <div id="log"></div>
   </section>
 

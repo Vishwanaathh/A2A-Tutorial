@@ -10,7 +10,7 @@ import sys
 import threading
 import uuid
 
-from app.a2a_protocol.client import artifact_text, send
+from app.ui.a2a_client import send_problem
 from app.shared.config import MODEL, REQUESTER, agent_url
 from app.ui.launcher import check_model, start_agents, stop_agents
 
@@ -44,8 +44,7 @@ def main():
             def report(event_type, context_id, **data):
                 events.put({"type": event_type, **data})
 
-            task = asyncio.run(send("You", agent_url(REQUESTER), args.problem, str(uuid.uuid4()), report=report))
-            outcome["text"] = artifact_text(task)
+            outcome["text"] = asyncio.run(send_problem(agent_url(REQUESTER), args.problem, str(uuid.uuid4()), report))
         except Exception as error:
             outcome["text"] = f"Failed: {error}"
 

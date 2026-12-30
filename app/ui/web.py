@@ -20,7 +20,7 @@ from starlette.responses import FileResponse, JSONResponse
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
-from app.a2a_protocol.client import artifact_text, send
+from app.ui.a2a_client import send_problem
 from app.shared.config import AGENTS, MODEL, REQUESTER, WEB_PORT, agent_url
 from app.ui.launcher import check_model, start_agents, stop_agents
 
@@ -61,8 +61,8 @@ def report(event_type: str, context_id: str, **data):
 async def run_request(problem: str, context_id: str):
     """Play the user's part: send the problem to the request agent over A2A."""
     try:
-        task = await send("Web app", agent_url(REQUESTER), problem, context_id, report=report)
-        report("result", context_id, text=artifact_text(task))
+        answer = await send_problem(agent_url(REQUESTER), problem, context_id, report)
+        report("result", context_id, text=answer)
     except Exception as error:
         report("error", context_id, text=str(error))
     report("done", context_id)

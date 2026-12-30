@@ -15,7 +15,7 @@ def read_document() -> str:
 
 @server.tool()
 def create_ticket(title: str, request: str) -> str:
-    """Add a new open ticket to the document and return its ID."""
+    """Add a new open ticket and return its ID. title and request are plain text."""
     return document_store.create_ticket(title, request)
 
 

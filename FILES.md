@@ -1,25 +1,32 @@
 # What each file does
 
-## Agents (`app/agents/`)
+## Request agent (`app/agents/request_agent/`)
 
 | File | What it does |
 |------|--------------|
-| `request_agent.py` | **Agent 1.** Rewrites your problem, opens a ticket, asks the resolver over A2A. Port 9001. |
-| `resolver_agent.py` | **Agent 2.** Reads the ticket, searches the knowledge base, writes a resolution. Port 9002. |
+| `agent.py` | **Agent 1.** Has the model open a ticket, then asks the resolver. Port 9001. |
+| `mcp_client.py` | Its tool loop: shows the model its MCP tools and runs the ones it picks. |
+| `task_lifecycle.py` | Its Task states: submitted, working, completed or failed. |
+| `a2a_client.py` | Calls the resolver agent over A2A. |
 
-## A2A (`app/a2a_protocol/`)
-
-| File | What it does |
-|------|--------------|
-| `server.py` | **The A2A server.** Builds an Agent Card and serves an agent over JSON-RPC. Used by both agents. |
-| `client.py` | Sends one A2A message, checks the Task succeeded, and records the raw JSON. |
-| `task_agent.py` | The Task lifecycle both agents share: submitted, working, completed or failed. |
-
-## MCP (`app/mcp_tools/`)
+## Resolver agent (`app/agents/resolver_agent/`)
 
 | File | What it does |
 |------|--------------|
-| `client.py` | Starts an agent's MCP server and calls its tools. |
+| `agent.py` | **Agent 2.** Has the model read the ticket, search and record a fix. Port 9002. |
+| `mcp_client.py` | Its own tool loop. |
+| `task_lifecycle.py` | Its own Task states. |
+
+## A2A server (`app/a2a_protocol/`)
+
+| File | What it does |
+|------|--------------|
+| `server.py` | Builds an Agent Card and serves an agent over JSON-RPC. |
+
+## MCP servers (`app/mcp_tools/`)
+
+| File | What it does |
+|------|--------------|
 | `request_server.py` | Tools for agent 1: `read_document`, `create_ticket`. |
 | `resolver_server.py` | Tools for agent 2: `read_ticket`, `search_knowledge_base`, `add_resolution`. |
 | `document_store.py` | The code that actually reads and edits the document. |
@@ -29,18 +36,19 @@
 | File | What it does |
 |------|--------------|
 | `config.py` | Model name, ports and agent descriptions. |
-| `llm.py` | Asks the local model a question through Ollama. |
+| `llm.py` | Sends messages and tools to the local model through Ollama. |
 | `events.py` | Lets an agent report progress to the screen. Not part of A2A. |
 
 ## Interface (`app/ui/`)
 
 | File | What it does |
 |------|--------------|
+| `a2a_client.py` | Sends your problem to agent 1 over A2A. |
 | `web.py` | The web server. Sends your problem to agent 1 and feeds the browser. Port 8000. |
 | `cli.py` | The same thing in the terminal. |
 | `launcher.py` | Checks Ollama, starts both agents and collects their events. |
-| `static/index.html` | Layout of the web page. |
-| `static/app.js` | Browser logic: sends requests, shows steps, the document and the raw messages. |
+| `static/index.html` | The web page and its SVG robots and icons. |
+| `static/app.js` | Browser logic: animates the agents and tools, shows the document and raw messages. |
 | `static/style.css` | Appearance, including dark mode. |
 
 Each folder also has a short `__init__.py`, which makes it a Python package.

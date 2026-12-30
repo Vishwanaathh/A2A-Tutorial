@@ -2,6 +2,7 @@
 
 import json
 import os
+import socket
 import subprocess
 import sys
 import threading
@@ -28,6 +29,10 @@ def check_model(model: str = MODEL) -> str | None:
 
 def start_agents(on_event: Callable[[dict], None], model: str = MODEL) -> list[subprocess.Popen]:
     env = {**os.environ, "PYTHONIOENCODING": "utf-8", "A2A_MODEL": model}
+    for agent in AGENTS:  # otherwise we would silently talk to an older run
+        with socket.socket() as probe:
+            if probe.connect_ex(("127.0.0.1", agent["port"])) == 0:
+                raise RuntimeError(f"Port {agent['port']} is in use. Is the project already running?")
     processes = []
 
     def read(process: subprocess.Popen):
