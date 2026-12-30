@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A2A Tutorial: request and resolver agents</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>A2A Tutorial <span>a request agent and a resolver agent</span></h1>
+    <p id="model"></p>
+  </header>
+
+  <p id="problem" role="alert" hidden></p>
+
+  <form id="form">
+    <input id="request" type="text" maxlength="500" aria-label="Your problem" required
+           value="my wifi keeps disconnecting during meetings">
+    <button id="start">Send request</button>
+    <button id="reset" type="button">Reset document</button>
+  </form>
+
+  <main>
+    <aside class="agent a" id="agent0"></aside>
+    <section id="timeline" aria-live="polite">
+      <p class="empty">Describe a problem and press Send request.</p>
+    </section>
+    <aside class="agent b" id="agent1"></aside>
+  </main>
+
+  <section class="panel">
+    <h2>The shared document</h2>
+    <p class="muted">Both agents read and edit this file, each through its own MCP server.</p>
+    <pre id="document"></pre>
+  </section>
+
+  <section class="panel">
+    <h2>On the wire</h2>
+    <p class="muted">The A2A messages as real JSON-RPC. Click one to open it.</p>
+    <div id="log"></div>
+  </section>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+a2a-sdk[http-server]==1.4.1
+mcp==2.4.1
+starlette
+uvicorn
+httpx
